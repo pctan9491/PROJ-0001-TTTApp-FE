@@ -360,45 +360,27 @@ class _TaskItem extends StatelessWidget {
   Widget build(BuildContext context) {
     String matrixLabel = _getMatrixLabel(task);
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
         color: Colors.white.withOpacity(0.05),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: secondaryColor.withOpacity(0.2)),
-      ),
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        title: Text(
-          task.title,
-          style: TextStyle(
-            color: secondaryColor,
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(
+            color: secondaryColor.withOpacity(0.2),
           ),
         ),
-        subtitle: Padding(
-          padding: const EdgeInsets.only(top: 4.0),
-          child: Row(
-            children: [
-              FaIcon(FontAwesomeIcons.tag, size: 12, color: secondaryColor.withOpacity(0.7)),
-              const SizedBox(width: 6),
-              Text(
-                matrixLabel,
-                style: TextStyle(color: secondaryColor.withOpacity(0.7), fontSize: 12),
-              ),
-            ],
+        child: ListTile(
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 8,
           ),
+
+          // 保留你原本的 title、subtitle、
+          // trailing 和 onTap
         ),
-        trailing: Icon(Icons.chevron_right, color: secondaryColor.withOpacity(0.5)),
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => TaskDetailPage(task: task),
-            ),
-          );
-        },
       ),
     );
   }
