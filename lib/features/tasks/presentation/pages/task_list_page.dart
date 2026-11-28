@@ -347,6 +347,7 @@ class _TaskListView extends StatelessWidget {
 }
 
 // --- Task Item ---
+
 class _TaskItem extends StatelessWidget {
   final Task task;
   final Color secondaryColor;
@@ -364,7 +365,6 @@ class _TaskItem extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
         color: Colors.white.withOpacity(0.05),
-        borderRadius: BorderRadius.circular(12),
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
@@ -377,21 +377,63 @@ class _TaskItem extends StatelessWidget {
             horizontal: 16,
             vertical: 8,
           ),
-
-          // 保留你原本的 title、subtitle、
-          // trailing 和 onTap
+          title: Text(
+            task.title,
+            style: TextStyle(
+              color: secondaryColor,
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+            ),
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 4.0),
+            child: Row(
+              children: [
+                FaIcon(
+                  FontAwesomeIcons.tag,
+                  size: 12,
+                  color: secondaryColor.withOpacity(0.7),
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  matrixLabel,
+                  style: TextStyle(
+                    color: secondaryColor.withOpacity(0.7),
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          trailing: Icon(
+            Icons.chevron_right,
+            color: secondaryColor.withOpacity(0.5),
+          ),
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) =>
+                    TaskDetailPage(task: task),
+              ),
+            );
+          },
         ),
       ),
     );
   }
 
-// --- Matrix Label Helper ---
   String _getMatrixLabel(Task task) {
-    if (task.importance == TaskImportance.important && task.urgency == TaskUrgency.urgent) {
+    if (task.importance == TaskImportance.important &&
+        task.urgency == TaskUrgency.urgent) {
       return 'Do (Important & Urgent)';
-    } else if (task.importance == TaskImportance.important && task.urgency == TaskUrgency.notUrgent) {
+    } else if (
+        task.importance == TaskImportance.important &&
+        task.urgency == TaskUrgency.notUrgent) {
       return 'Schedule (Important & Not Urgent)';
-    } else if (task.importance == TaskImportance.notImportant && task.urgency == TaskUrgency.urgent) {
+    } else if (
+        task.importance == TaskImportance.notImportant &&
+        task.urgency == TaskUrgency.urgent) {
       return 'Delegate (Not Important & Urgent)';
     } else {
       return 'Delete (Not Important & Not Urgent)';
